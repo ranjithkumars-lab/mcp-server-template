@@ -62,3 +62,27 @@ make docker
 # Run the dockerized server
 docker run -it simple-mcp-server:dev
 ```
+
+## Testing
+
+This repository uses `pytest` and `uv` to manage and run test cases efficiently.
+
+### Running Tests
+
+To run the entire test suite, simply use:
+```bash
+make test
+```
+*Note: Under the hood, this runs `uv run pytest`.*
+
+### Test Structure
+
+Tests are organized into logical layers that reflect the enterprise architecture:
+- `tests/unit/`: Tests individual components (e.g., `HealthCheck` in `test_health.py`).
+- `tests/integration/`: Tests the interactions between capabilities, the registry, and services.
+- `tests/e2e/`: End-to-end testing of the fully booted server (Transport to Infrastructure).
+- `tests/fixtures/`: Shared test data, mock configurations, and dependency overrides.
+
+### Adding New Tests
+
+When contributing new capabilities, place the corresponding test files in the `tests/unit/` or `tests/integration/` directory using the `test_*.py` naming convention.
