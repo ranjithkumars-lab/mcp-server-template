@@ -1,0 +1,20 @@
+# Development Dockerfile
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install uv
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+
+# Copy dependencies
+COPY pyproject.toml uv.lock ./
+
+# Install dependencies including dev dependencies
+RUN uv sync --frozen
+
+# Development tools will be mounted as a volume
+# Expose ports for debugging/HTTP if necessary
+EXPOSE 8000
+
+# Default command for development (override with make commands if needed)
+CMD ["uv", "run", "-m", "app.server"]
